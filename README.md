@@ -59,3 +59,116 @@ If you discover a security vulnerability within Laravel, please send an e-mail t
 ## License
 
 The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+
+
+# MFO Bank - Laravel Finance Application
+
+## Installation
+
+### 1. Clone the repository
+\`\`\`bash
+git clone <repository-url>
+cd <project-directory>
+\`\`\`
+
+### 2. Install dependencies
+\`\`\`bash
+composer install
+npm install
+\`\`\`
+
+### 3. Configure environment
+\`\`\`bash
+cp .env.example .env
+\`\`\`
+
+### 4. Generate Application Key
+**IMPORTANT:** You must generate an application encryption key before running the application.
+
+Run one of the following commands:
+
+\`\`\`bash
+# Option 1: Using the custom script
+php scripts/generate-app-key.php
+\`\`\`
+
+Then copy the generated key and paste it into your `.env` file:
+\`\`\`
+APP_KEY=base64:your-generated-key-here
+\`\`\`
+
+\`\`\`bash
+# Option 2: Using Laravel Artisan (if available)
+php artisan key:generate
+\`\`\`
+
+### 5. Configure Database
+Update your `.env` file with your database credentials:
+\`\`\`
+DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=22064_finance
+DB_USERNAME=root
+DB_PASSWORD=
+\`\`\`
+
+### 6. Run Migrations
+\`\`\`bash
+php artisan migrate
+\`\`\`
+
+### 7. Seed Database (Optional)
+\`\`\`bash
+php artisan db:seed
+\`\`\`
+
+### 8. Build Assets
+\`\`\`bash
+npm run dev
+# or for production
+npm run build
+\`\`\`
+
+### 9. Start Development Server
+\`\`\`bash
+php artisan serve
+\`\`\`
+
+Visit: http://localhost:8000
+
+## OpenAI Configuration
+
+If you're in a region where OpenAI API is blocked, configure a proxy:
+
+1. Set up a proxy using [llm-api-proxy](https://github.com/rxliuli/llm-api-proxy)
+2. Add to your `.env` file:
+\`\`\`
+OPENAI_API_KEY=your-openai-api-key
+OPENAI_PROXY=https://your-proxy-url.com
+\`\`\`
+
+## Admin Access
+
+To create an admin user, update a user's `is_admin` field in the database:
+\`\`\`sql
+UPDATE users SET is_admin = 1 WHERE email = 'admin@example.com';
+\`\`\`
+
+## Features
+
+- User Authentication
+- Credit Applications
+- Credit Card Applications
+- Admin Panel for Application Management
+- AI Chat Consultant
+- Payment Schedules
+- Operations Tracking
+
+## Tech Stack
+
+- Laravel 12.x
+- React 18
+- Inertia.js
+- Tailwind CSS
+- MySQL

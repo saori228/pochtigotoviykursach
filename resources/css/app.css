@@ -1,11 +1,33 @@
-@import 'tailwindcss';
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
 
-@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
-@source '../../storage/framework/views/*.php';
-@source '../**/*.blade.php';
-@source '../**/*.js';
+@layer base {
+  :root {
+    --color-primary: #c4ff0d;
+    --color-primary-dark: #a8d90b;
+  }
 
-@theme {
-    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
-        'Segoe UI Symbol', 'Noto Color Emoji';
+  body {
+    @apply bg-black text-white;
+  }
+}
+
+@layer components {
+  /* Fixed spacing in btn-primary class */
+  .btn-primary {
+    @apply bg-[#c4ff0d] text-black px-6 py-3 rounded-full font-medium hover:bg-[#a8d90b] transition-colors;
+  }
+
+  .btn-secondary {
+    @apply bg-gray-800 text-white px-6 py-3 rounded-full font-medium hover:bg-gray-700 transition-colors border border-gray-700;
+  }
+
+  .input-field {
+    @apply bg-gray-800 text-white px-4 py-3 rounded-2xl w-full border border-gray-700 focus:border-[#c4ff0d] focus:outline-none placeholder-gray-500;
+  }
+
+  .card {
+    @apply bg-gray-900 rounded-3xl p-6 border border-gray-800;
+  }
 }
